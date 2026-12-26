@@ -89,7 +89,7 @@ Everything past here is specs and numbers. If you came for the workshop story, y
 | **CPU**              | Intel i5-13600K, 14 cores, 20 threads                 |
 | **RAM**              | 128GB DDR4-3200, 4x 32GB, no ECC                      |
 | **Motherboard**      | MSI PRO Z690-A WIFI DDR4                              |
-| **GPU**              | RTX 3060, not used by anything yet on the new system  |
+| **GPU**              | Just the one built into the CPU, the RTX 3060 moved out |
 | **Drive controller** | LSI SAS2308, runs the SAS hard drives                 |
 | **OS**               | Debian 13.8, kernel 6.12                              |
 | **Storage**          | OpenZFS 2.3.9                                         |
@@ -128,7 +128,7 @@ Every pool uses `ashift=12`, `compression=lz4` and `atime=off`. A few folders ge
 |---|---|---|
 | `fast/db` | `recordsize=16k` | Postgres works in 8K pages, so small blocks mean less wasted reading and writing |
 | `safe/immich` | `recordsize=1M` | Photos are big and get read start to finish |
-| `bulk/timemachine` | `recordsize=1M`, `quota=1.5T` | Time Machine eats every bit of room you give it |
+| `bulk/timemachine` | `recordsize=1M`, `quota=3T` | Time Machine eats every bit of room you give it |
 | `bulk/downloads` | `recordsize=1M` | Big files again |
 
 **Why a mirror for photos and RAIDZ1 for apps?** With 2 drives a mirror is the obvious pick, and rebuilding one is just a straight copy. With 3 small SSDs, RAIDZ1 gets me 2 drives of room instead of 1, and SSDs are quick enough that the extra math doesnt matter for what i run.
