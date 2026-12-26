@@ -61,9 +61,14 @@ def _embedded_names(src: Source, cfg: Config) -> set[str]:
         if _ext(rel) != "md":
             continue
         text = full.read_text(encoding="utf-8", errors="replace")
-        for target in WIKI_EMBED.findall(text) + MD_EMBED.findall(text):
-            names.add(unquote(target).strip().replace("\\", "/").rsplit("/", 1)[-1])
+        names |= embedded_in(text)
     return names
+
+
+def embedded_in(text: str) -> set[str]:
+    """Basenames of everything the text embeds with ![[..]] or ![](..)."""
+    return {unquote(t).strip().replace("\\", "/").rsplit("/", 1)[-1]
+            for t in WIKI_EMBED.findall(text) + MD_EMBED.findall(text)}
 
 
 def _published_path(rel: str, src: Source) -> str:

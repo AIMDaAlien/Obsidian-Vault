@@ -243,3 +243,30 @@ def rank_errors(published_root: Path, paths: set[str]) -> list[str]:
     """Bad featured values among the given published paths (the compose plan)."""
     return sorted(f"{rel}: featured must be an integer, got '{raw}'"
                   for rel, raw in _featured_values(published_root, paths) if not POSITIVE_INT.match(raw))
+
+
+def is_withheld(text: str) -> bool:
+    """True when the note's publish key is anything but true. A note without the key is not withheld.
+
+    A typo ("flase") withholds the note: a note missing from the site is easy to notice, a leaked one is not.
+    """
+    lines, _ = split_frontmatter(text)
+    raw = None if lines is None else _raw_value(lines, "publish")
+    if raw is None:
+        return False
+    return re.sub(r"\s+#.*$", "", raw).strip("\"' ").lower() not in ("true", "yes", "on")
+
+
+def public_curation(text: str, withheld: set[str]) -> str:
+    """The curation file without the entries of withheld notes; everything else is kept verbatim."""
+    out: list[str] = []
+    dropping = False
+    for line in text.splitlines(keepends=True):
+        if line.startswith("- "):
+            entry = yaml.safe_load(line)
+            dropping = isinstance(entry, list) and isinstance(entry[0], dict) and entry[0].get("path") in withheld
+        elif line.startswith("#"):
+            dropping = False
+        if not dropping:
+            out.append(line)
+    return "".join(out)

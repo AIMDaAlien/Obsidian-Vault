@@ -429,6 +429,51 @@ class Cli(TmpCase):
         subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=self.clone, check=True)
         self.assertEqual(self.origin_head(), before)
 
+    def write_note(self, rel, text):
+        path = self.work / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def tracked(self):
+        return git(self.clone, "-c", "core.quotepath=off", "ls-files").splitlines()
+
+    def test_publish_false_notes_never_reach_the_repo(self):
+        token = "tskey-" + "auth-" + "abcdefghij1234567890"
+        self.write_note("m5pro/Private.md", f"---\npublish: false\n---\n# P\n\n{token}\n\n![[secret.png]] ![[pi.png]]\n")
+        self.write_note("m5pro/Quoted.md", '---\npublish: "False" # not yet\n---\n# Q\n')
+        self.write_note("m5pro/Typo.md", "---\npublish: flase\n---\n# T\n")
+        self.write_note("bigrig/Private Rig.md", "---\npublish: no\n---\n# R\n")
+        self.write_note("m5pro/Public.md", "---\npublish: true\n---\n# Pub\n\n![[pi.png]]\n")
+        (self.work / "m5pro/images/secret.png").write_bytes(b"\x89PNG\0secret")
+        proc = self.run_cli("--no-push")
+        # The token would trip the privacy gate, so a clean run also proves the note was never staged.
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout + self.last_md())
+        files = self.tracked()
+        for name in ("Private.md", "Quoted.md", "Typo.md", "Private Rig.md", "images/secret.png"):
+            self.assertNotIn(name, files)
+        self.assertIn("Public.md", files)
+        self.assertIn("images/pi.png", files)
+
+    def test_note_turned_private_is_removed_and_stays_removed(self):
+        self.write_note("m5pro/Later.md", "---\npublish: true\n---\n# L\n")
+        self.assertEqual(self.run_cli().returncode, 0)
+        self.assertIn("Later.md", self.tracked())
+        self.write_note("m5pro/Later.md", "---\npublish: false\n---\n# L\n")
+        self.assertEqual(self.run_cli().returncode, 0)
+        self.assertNotIn("Later.md", self.tracked())
+        self.assertEqual(self.run_cli().returncode, 0)
+        self.assertIn("— no-op", self.last_md())
+
+    def test_curation_can_withhold_and_its_entry_is_not_published(self):
+        keep = '- path: "Index.md"\n  summary: "Front page."\n'
+        hide = '- path: "01 Projects/Penthouse/Penthouse Remake.md"\n  publish: false\n'
+        (self.work / "curation.yml").write_text("# header\n" + hide + keep)
+        proc = self.run_cli("--no-push")
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout + self.last_md())
+        self.assertNotIn("01 Projects/Penthouse/Penthouse Remake.md", self.tracked())
+        public = (self.clone / "curation.yml").read_text(encoding="utf-8")
+        self.assertEqual(public, "# header\n" + keep)
+
     def test_stale_curation_removed_when_curation_goes_away(self):
         curation = self.work / "curation.yml"
         curation.write_text('- path: "01 Projects/Penthouse/Penthouse Remake.md"\n  featured: 2\n')

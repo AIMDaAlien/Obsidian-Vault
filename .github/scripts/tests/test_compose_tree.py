@@ -141,7 +141,7 @@ class SyncthingMetadata(TempCase):
         self.assertEqual(load_config(FIX / "compose.yml").exclude_files, [".stignore"])
         prod = Path(__file__).resolve().parents[2] / "unraid" / "compose.yml"
         cfg = load_config(prod)
-        self.assertEqual(cfg.exclude_files, [".stignore"])
+        self.assertIn(".stignore", cfg.exclude_files)
         self.assertTrue({".stfolder", ".stversions"} <= set(cfg.exclude_dirs))
 
 

@@ -2,7 +2,6 @@
 """Compose the published vault from its source vaults and push it (spec 5.2)."""
 import argparse
 import os
-import shutil
 import sys
 import time
 from datetime import date, datetime
@@ -11,11 +10,11 @@ from pathlib import Path
 from composelib import ComposeError
 from composelib.config import load_config
 from composelib.links import build_index, resolve_bare_embeds, unwrap_excluded_links
-from composelib.notes import (apply_curation, frontmatter_ranks, load_curation,
-                              normalize_note, rank_errors, validate_curation)
+from composelib.notes import (apply_curation, frontmatter_ranks, is_withheld, load_curation,
+                              normalize_note, public_curation, rank_errors, validate_curation)
 from composelib.publish import (PushError, RunReport, _git, commit_and_push, fast_forward, notify,
                                 read_last_counts, run_gate, syncthing_idle, write_report)
-from composelib.tree import apply_tree, count_notes, guard_sources, plan_tree, skipped_protected
+from composelib.tree import apply_tree, count_notes, embedded_in, guard_sources, plan_tree, skipped_protected
 
 
 def parse_args(argv=None):
@@ -47,6 +46,28 @@ def _check_terms(path: Path | None) -> None:
         raise ComposeError(f"privacy terms file missing: {path} (no terms in it)")
 
 
+def _withhold(root: Path, plan: dict, image_ext: list[str]) -> set[str]:
+    """Delete notes not marked for publishing, plus images only they embed, from the published tree.
+
+    The repo is public, so this has to happen before anything is staged. Returns the withheld paths.
+    """
+    private, private_imgs, public_imgs = set(), set(), set()
+    for rel in plan:
+        if rel.endswith(".md"):
+            text = (root / rel).read_text(encoding="utf-8", errors="replace")
+            if is_withheld(text):
+                private.add(rel)
+                private_imgs |= embedded_in(text)
+            else:
+                public_imgs |= embedded_in(text)
+    only_private = private_imgs - public_imgs
+    private |= {rel for rel in plan
+                if rel.rsplit(".", 1)[-1].lower() in image_ext and rel.rsplit("/", 1)[-1] in only_private}
+    for rel in private:
+        (root / rel).unlink()
+    return private
+
+
 def _compose(args, cfg, report: RunReport, last_counts: dict[str, int]) -> None:
     repo, root = cfg.published, cfg.published
     guard_sources(cfg, last_counts)
@@ -70,6 +91,8 @@ def _compose(args, cfg, report: RunReport, last_counts: dict[str, int]) -> None:
         raise ComposeError("curation invalid:\n" + "\n".join(errors))
     for entry in entries:
         _rewrite(root, entry.path, lambda t: apply_curation(t, entry))
+    withheld = _withhold(root, plan, cfg.image_ext)
+    plan = {rel: v for rel, v in plan.items() if rel not in withheld}
     index = build_index(root)
     for rel in plan:
         if not rel.endswith(".md"):
@@ -83,7 +106,8 @@ def _compose(args, cfg, report: RunReport, last_counts: dict[str, int]) -> None:
             return text
         _rewrite(root, rel, fix)
     if entries:
-        shutil.copy2(curation, root / "curation.yml")
+        (root / "curation.yml").write_text(public_curation(curation.read_text(encoding="utf-8"), withheld),
+                                           encoding="utf-8")
     else:
         (root / "curation.yml").unlink(missing_ok=True)
     ok, report.gate = run_gate(repo)
