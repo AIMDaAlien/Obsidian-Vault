@@ -8,7 +8,7 @@ summary: "How my home server decides where to keep things: fast drives for busy 
 # How My Server Stores Stuff
 
 > [!info] Where this is at
-> 2026-12-26. It's built and everything is running on it. All the drives passed their tests, and all 4,841 photos and videos match the fingerprints saved when they were uploaded. Snapshots and nightly backups are next.
+> 2026-12-26. It's built and everything is running on it. All the drives passed their tests, and all 4,841 photos and videos match the fingerprints saved when they were uploaded. Snapshots and nightly backups are on too, and I've tested getting the photos and their database back from the backup. The second copy in the spare room comes later.
 
 ## What This Is
 
@@ -42,8 +42,8 @@ flowchart TD
   B --> C["Original photo<br/>goes in the safe, on 2 drives"]
   B --> D["Small preview and the search info<br/>go on the workbench"]
   D --> E["Scrolling is quick, because<br/>it only loads the small ones"]
-  C -.->|"every night, coming soon"| F["Copy in the warehouse"]
-  D -.->|"every night, coming soon"| F
+  C -->|"every night"| F["Copy in the warehouse"]
+  D -->|"every night"| F
   F -.->|"after that"| G["Second copy in the spare room"]
 ```
 
@@ -158,8 +158,8 @@ flowchart LR
     F["fast<br/>3x NVMe, RAIDZ1"]
     S["safe<br/>2x SAS, mirror"]
   end
-  F -.->|"zfs send, nightly"| B["bulk<br/>16TB"]
-  S -.->|"zfs send, nightly"| B
+  F -->|"zfs send, nightly"| B["bulk<br/>16TB"]
+  S -->|"zfs send, nightly"| B
   B -.->|"second copy"| P["spare<br/>4TB"]
 ```
 
