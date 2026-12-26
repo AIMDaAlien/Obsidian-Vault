@@ -30,17 +30,17 @@ summary: "Debugging log from a local desktop AI companion: a character image van
 - MacBook Pro Speakers and all other built-in routes are hard-blocked before playback.
 - Mixed-language lines stay whole; the anchor follows Arabic → Japanese → English priority.
 
-## 2026-08-11 — Missing Portrait on L01N8A
+## 2026-08-11 — Missing Portrait on the Dedicated Display
 
 ### Symptom
 
-- The 687×800 Field Notes composer rendered correctly on the right side of L01N8A.
+- The 687×800 Field Notes composer rendered correctly on the right side of the dedicated display.
 - The intended 593×800 portrait area was a plain beige field; Veyra was not physically visible.
 - AppKit's internal PDF rendering showed Veyra, but the real WindowServer surface and Aim's screenshots did not.
 
 ### Evidence
 
-- `veyracontent.png` and the packaged copy had the same SHA-256: `04d77814f5dca5512720b60996ad240c6b6246770d1e6cdbfd76c033e8f958b7`.
+- The portrait PNG and the packaged copy had the same SHA-256.
 - The asset is a valid 896×1195 sRGB PNG with real 8-bit alpha.
 - LLDB confirmed the live sprite view held the correct visible image, frame, opacity, and layer contents.
 - AppKit `dataWithPDFInsideRect` included the portrait. WindowServer compositing omitted it.
@@ -62,7 +62,7 @@ The first five still produced a blank physical portrait. The sixth exposed the d
 
 The dedicated display mixed a transparent portrait stage and opaque composer inside one full-screen AppKit window. The image existed in AppKit but was lost at the WindowServer composition boundary.
 
-Commit `452aa14` (`Split portrait and composer windows`) replaced the mixed window with:
+The commit `Split portrait and composer windows` replaced the mixed window with:
 
 - one transparent borderless 593×800 portrait window;
 - one opaque borderless 687×800 composer window;
@@ -86,7 +86,7 @@ The former Vision OCR loop analyzed full display frames frequently, used fast re
 
 ### Adopted Visual Path
 
-Commit `8fa06a5` (`Replace desktop OCR with local visual context`) removed live OCR and reused the already-loaded Bonsai vision model:
+The commit `Replace desktop OCR with local visual context` removed live OCR and reused the already-loaded Bonsai vision model:
 
 - ScreenCaptureKit excludes Veyra windows and the dedicated display.
 - A 2560×1440 frame is reduced to 768×432, an approximately 91% pixel reduction.
@@ -110,13 +110,13 @@ Evidence:
 - The activity database recorded: `Visual context started; Veyra windows and the dedicated display are excluded. Screenshots are not saved.`
 - A direct command-line diagnostic reported false. That mismatch is consistent with macOS attributing the direct launch through Terminal rather than the active LaunchServices app. Running-app state, System Settings, and stream activity are the reliable checks.
 
-Commit `3d7680c` (`Make the dedicated portrait stage transparent`) also changed the control to an always-enabled **Manage Visual Context** action when permission is already active.
+The commit `Make the dedicated portrait stage transparent` also changed the control to an always-enabled **Manage Visual Context** action when permission is already active.
 
 ## Verification Snapshot
 
 - 32 Swift tests pass.
 - Release build passes.
-- Strict code-sign verification passes for `~/Applications/Veyra Companion.app`.
+- Strict code-sign verification passes for the installed app.
 - Screen Recording is enabled for the signed Veyra bundle.
 - Visual-context stream startup is recorded.
 - Dedicated WindowServer geometry is exactly 593×800 plus 687×800.
@@ -125,4 +125,4 @@ Commit `3d7680c` (`Make the dedicated portrait stage transparent`) also changed 
 ## Remaining Gates
 
 - Send a real installed-app message that depends on current screen content and verify Bonsai's answer.
-- Continue manual review of Mind depth, pat feel, initiative wording, streaming, topic switching, and research handoff.
+- Continue manual review of Mind depth, touch-gesture feel, initiative wording, streaming, topic switching, and research handoff.

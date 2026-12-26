@@ -38,7 +38,7 @@ The companion suite uses Veyra's normal-reply prompt, an 80-word ceiling, and th
 7. resolves references across a short conversation;
 8. refuses to invent a source or benchmark result;
 9. keeps visible replies English when given Japanese input;
-10. gives firm but kind accountability;
+10. gives firm but kind practical feedback;
 11. retrieves a named fact from a longer short thread; and
 12. reasons about a hypothetical runtime trade-off.
 
@@ -82,7 +82,5 @@ This is a listening decision, not a claim that Irodori is universally superior. 
 
 ## Evidence Location
 
-- Private transcript and field artifacts: `~/.hermes/benchmarks/`
-- Comparison summary: `~/.hermes/benchmarks/veyra-companion-runs/20260902-companion-assessment.md`
-- Reusable companion harness: `~/.hermes/scripts/veyra-companion-benchmark.py`
+- Private transcripts, field artifacts, the comparison summary and the reusable companion harness stay on my Mac.
 - Public, sanitized summary: MetalBench finding “A companion model needs more than a score.”

@@ -1,7 +1,7 @@
 ---
 tags: []
 created: 2026-10-12
-publish: false
+publish: true
 project: Penthouse
 ---
 # Read Receipts Redesign — Design Spec

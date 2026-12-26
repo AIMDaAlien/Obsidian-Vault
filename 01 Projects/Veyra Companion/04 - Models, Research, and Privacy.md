@@ -19,7 +19,7 @@ project: Veyra Companion
 
 ## Language and Speech Boundary
 
-English is canonical. Veyra replies in English regardless of whether Aim writes in English, Japanese, or Arabic. Short eligible English replies can be translated privately to Japanese, then synthesized with `JA-B`. The Japanese rendition is never displayed, stored, searched, or included in research.
+English is canonical. Veyra replies in English regardless of whether a message is written in English, Japanese, or Arabic. Short eligible English replies can be translated privately to Japanese, then synthesized with `JA-B`. The Japanese rendition is never displayed, stored, searched, or included in research.
 
 Speech is external-output-only. Translation or synthesis failure means silence: Veyra must never fall back to a system voice. New topic, cancellation, or output-route loss must stop playback.
 
@@ -33,9 +33,9 @@ See [[08 - Current Progress and Acceptance]] for the current evidence ledger and
 
 ### 2026-08-15 Runtime Snapshot
 
-- Fast/default model: `LiquidAI/LFM2.5-VL-3B-MLX-4bit` on `127.0.0.1:8112`.
-- Deliberate lane: `qwen3.8-27b-4bit` on `127.0.0.1:8110`.
-- Embedding model: Nomic Embed Text v1.5 as `veyra-embed` on LM Studio `127.0.0.1:1234`.
+- Fast/default model: `LiquidAI/LFM2.5-VL-3B-MLX-4bit` on a local worker.
+- Deliberate lane: `qwen3.8-27b-4bit` on a local worker.
+- Embedding model: Nomic Embed Text v1.5 as `veyra-embed` on local LM Studio.
 - Qwen3.5-4B and Bonsai are removed from the runtime.
 - Conversation model allowlisting is split by lane: fast permits only `lfm2.5-vl-3b` and deliberate permits only `qwen3.8-27b`; Heretic and legacy Qwen remain blocked.
 - `VEYRA_FAST_MODEL` and `VEYRA_DELIBERATE_MODEL` are honored only when they pass their lane-specific allowlists.
@@ -44,9 +44,9 @@ See [[08 - Current Progress and Acceptance]] for the current evidence ledger and
 
 | Mode | Model | Endpoint | Context |
 |---|---|---|---|
-| Brief, normal, proactive | LFM2.5-VL-3B | `127.0.0.1:8112` | 32K |
-| Deep, creative, research | Qwen3.8-27B | `127.0.0.1:8110` | 32K |
-| Embeddings | `veyra-embed` | `127.0.0.1:1234` | 2K |
+| Brief, normal, proactive | LFM2.5-VL-3B | Local loopback | 32K |
+| Deep, creative, research | Qwen3.8-27B | Local loopback | 32K |
+| Embeddings | `veyra-embed` | Local loopback | 2K |
 
 Visual awareness is a separate LFM2.5-VL-3B call: a downscaled local frame becomes a concise factual text description in `awarenessContext`. Qwen3.8 never receives the image.
 
@@ -82,14 +82,14 @@ Limits:
 
 Order:
 
-1. `http://127.0.0.1:8082`
-2. `http://<lan-ip-5>:8082`
+1. A local SearXNG instance on the Mac.
+2. The SearXNG instance on my home server.
 
 Observed on 2026-08-10:
 
 - Local endpoint unavailable.
-- Unraid endpoint returns HTTP 200.
-- Unraid JSON search returns HTTP 403 because JSON output is disabled.
+- Home server endpoint returns HTTP 200.
+- Home server JSON search returns HTTP 403 because JSON output is disabled.
 - HTML search works, so Veyra now falls back to native SearXNG HTML parsing.
 
 ### Historical Outbound Privacy Boundary

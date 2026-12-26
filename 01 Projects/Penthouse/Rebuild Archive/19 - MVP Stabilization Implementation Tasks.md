@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, pwa, mvp, tasks, implementation, stabilization]
 created: 2026-04-05
-publish: false
+publish: true
 project: Penthouse
 ---
 

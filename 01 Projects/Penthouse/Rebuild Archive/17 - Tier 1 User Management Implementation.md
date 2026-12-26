@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, pwa, tier-1, user-management, implementation]
 created: 2026-04-05
-publish: false
+publish: true
 project: Penthouse
 ---
 

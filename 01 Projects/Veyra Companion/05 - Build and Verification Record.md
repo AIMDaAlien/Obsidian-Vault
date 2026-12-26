@@ -8,7 +8,7 @@ project: Veyra Companion
 
 # Build and Verification Record
 
-Historical entries below retain their exact former identifiers and commit titles. Current names are recorded here.
+Historical entries below are kept as a record. Former identifiers, commit references and private paths are generalised.
 
 ## Current Acceptance Record — 2026-09-02
 
@@ -20,20 +20,20 @@ The historical entries below must not be read as the current LFM/Fish/Arabic arc
 
 ### Implemented
 
-- Set the bundled fast lane to `LiquidAI/LFM2.5-VL-3B-MLX-4bit` on `127.0.0.1:8112`, replacing `mlx-community/Qwen3.5-4B-MLX-4bit`.
+- Set the bundled fast lane to `LiquidAI/LFM2.5-VL-3B-MLX-4bit`, replacing `mlx-community/Qwen3.5-4B-MLX-4bit`.
 - Split conversation allowlisting by role: fast accepts only `lfm2.5-vl-3b`; deliberate accepts only `qwen3.8-27b`; Heretic, Bonsai, Qwen3.5, and legacy Qwen remain rejected.
 - Raised the fast-lane context from 16K to 32K.
 - Replaced the stale Bonsai test placeholder in `VeyraMindTests` with the new fast model and 32K context.
-- Kept worker launch args, `/v1/models` warm polling, screen-description logic, endpoints, embeddings on `1234`, TTS, and research routing unchanged.
+- Kept worker launch args, `/v1/models` warm polling, screen-description logic, endpoints, embeddings, TTS, and research routing unchanged.
 
 ### Proof
 
 - 44 Swift tests pass from `Controller`.
 - `swift build -c release` passes.
-- Release `--core-check` starts and warms LFM2.5-VL-3B on `8112`, returns a brief reply, and leaves `8110` and `1234` running.
-- `http://127.0.0.1:8112/v1/models` reports `LiquidAI/LFM2.5-VL-3B-MLX-4bit`.
+- Release `--core-check` starts and warms LFM2.5-VL-3B, returns a brief reply, and leaves the deliberate and embedding services running.
+- The fast worker's `/v1/models` reports `LiquidAI/LFM2.5-VL-3B-MLX-4bit`.
 - `VEYRA_FAST_MODEL=qwen3.8-27b-4bit` is rejected by the fast allowlist; the release core-check still starts LFM2.5-VL-3B.
-- `VEYRA_DELIBERATE_MODEL=LiquidAI/LFM2.5-VL-3B-MLX-4bit` is rejected by the deliberate allowlist; a deep core-check still succeeds through Qwen3.8 on `8110`.
+- `VEYRA_DELIBERATE_MODEL=LiquidAI/LFM2.5-VL-3B-MLX-4bit` is rejected by the deliberate allowlist; a deep core-check still succeeds through Qwen3.8.
 
 ### Open Gates
 
@@ -44,9 +44,9 @@ The historical entries below must not be read as the current LFM/Fish/Arabic arc
 
 ### Implemented
 
-- Added a bundled Qwen3.5-4B MLX worker on `127.0.0.1:8112` that Veyra starts, warms through `/v1/models`, and terminates on shutdown.
-- Routed brief/normal/proactive and visual awareness through Qwen3.5-4B; deep/creative/research continue through external Qwen3.8-27B on `127.0.0.1:8110`.
-- Kept embeddings on LM Studio `127.0.0.1:1234` only.
+- Added a bundled local Qwen3.5-4B MLX worker that Veyra starts, warms through `/v1/models`, and terminates on shutdown.
+- Routed brief/normal/proactive and visual awareness through Qwen3.5-4B; deep/creative/research continue through external Qwen3.8-27B.
+- Kept embeddings on local LM Studio only.
 - Removed Bonsai from the runtime and restricted conversation model allowlisting to `qwen3.5-4b` and `qwen3.8-27b`; Heretic and legacy Qwen remain blocked.
 - Replaced send-time OCR/image context with a concise Qwen3.5-4B screen description written into `awarenessContext`; Qwen3.8 never receives the image.
 - Added the non-blocking research warning “Close heavy apps before research.” before `ResearchAgent.run`.
@@ -61,9 +61,9 @@ The historical entries below must not be read as the current LFM/Fish/Arabic arc
 - Installed-app core checks pass for brief, normal, deep, and research.
 - Qwen3.5-4B visual QA correctly identified the active terminal window and command text without hallucinating missing content.
 - Installed speech worker `/v1/warm` returns `204`; `/v1/speech` returns 24 kHz mono PCM16.
-- `--diagnose` reports `Nothing Ear` as the eligible external output; built-in routes remain blocked.
-- Cached 8-bit Fish S2 Pro benchmark on isolated `8124`: 24 kHz mono PCM16, no clipping, median speed `0.982x`, but warm `4.05s` failed the required `<= 3.5s`. Not promoted.
-- Installed-app brevity smoke: `me:hair` returned one short sentence with no question; a normal-lane request returned a direct multi-sentence reply under the new guidance.
+- `--diagnose` reports my wireless earbuds as the eligible external output; built-in routes remain blocked.
+- Cached 8-bit Fish S2 Pro benchmark on an isolated port: 24 kHz mono PCM16, no clipping, median speed `0.982x`, but warm `4.05s` failed the required `<= 3.5s`. Not promoted.
+- Installed-app brevity smoke: a short brief-lane prompt returned one short sentence with no question; a normal-lane request returned a direct multi-sentence reply under the new guidance.
 
 ### Open Gates
 
@@ -87,7 +87,7 @@ The historical entries below must not be read as the current LFM/Fish/Arabic arc
 
 - 44 Swift tests pass.
 - Worker self-test, release build, package, strict codesign, bundled-worker hash, and selected-voice SHA-256 checks pass.
-- Installed `~/Applications/Veyra Companion.app` and confirmed the running app started the worker on `127.0.0.1:8123`.
+- Installed the app and confirmed the running app started the worker locally.
 - Live worker: warm `204`; EN, AR, JA, and mixed lines returned 24 kHz mono PCM16 with no clipping.
 - Measured warmed latency: EN p95 2.90s at 0.625x; AR 2.99s at 0.622x; JA 2.64s at 0.615x.
 
@@ -107,7 +107,7 @@ The historical entries below must not be read as the current LFM/Fish/Arabic arc
 
 ### Proof
 
-- Commits: `8fa06a5`, `3d7680c`, and `452aa14`.
+- Three commits.
 - 32 Swift tests, release build, packaging, installation, and strict code signing pass.
 - System Settings, the running process, and the activity database confirm Screen Recording and visual-context startup.
 - WindowServer reports the exact two-window geometry.
@@ -125,28 +125,28 @@ Full failure evidence and discarded approaches: [[06 - Troubleshooting and Findi
 
 - Split the approved prototype, native Margin Companion, signing work, code/assets rename, and packaging/storage rename into five structural commits.
 - Renamed Swift modules, executable, bundle and LaunchAgent identifiers, defaults, model aliases, 85 catalog IDs, and all tracked asset paths to Veyra.
-- Renamed the local repository and Obsidian project folders to `Veyra_Companion_Sprites` and `Veyra Companion`.
+- Renamed the local repository and the Obsidian project folder to the Veyra names.
 - Added one-time database and defaults migration; retired the previous LaunchAgent during install.
 
 ### Proof
 
 - 32 Swift tests and the release build pass.
 - The catalog contains 85 unique entries and every renamed runtime path exists.
-- The signed installed bundle satisfies its designated requirement as `com.aim.veyra-companion`.
+- The signed installed bundle satisfies its designated requirement under the new bundle ID.
 - Database migration preserved 14 messages and one topic; the old active storage directory and LaunchAgent are gone.
-- Veyra is running from `~/Applications/Veyra Companion.app`; LM Studio retains only `veyra-fast`.
-- Renamed the private GitHub repository to `AIMDaAlien/Veyra_Companion_Sprites`; `origin/main` and local `main` both resolve to `81f3b0c`.
+- Veyra is running from the installed app; LM Studio retains only `veyra-fast`.
+- Renamed the private GitHub repository to match; `origin/main` and local `main` resolve to the same commit.
 
 ### Open Gates
 
 - The new bundle identifier reports `screenCaptureAuthorized=false`; Aim must grant Screen Recording once.
-- Native visual acceptance remains open pending a fresh L01N8A screenshot.
+- Native visual acceptance remains open pending a fresh dedicated-display check.
 
 ## 2026-08-11 — Stable Screen Permission and Composer Study (Partial)
 
 ### Implemented
 
-- Added a ten-year `Veyra Local Code Signing` certificate and private key to the login Keychain.
+- Added a ten-year local code-signing certificate and private key to the login Keychain.
 - Made packaging require that exact trusted code-signing identity; ad-hoc fallback is removed.
 - Added `NSScreenCaptureUsageDescription`.
 - Added launch-time `CGPreflightScreenCaptureAccess()` gating. When access is absent, Veyra does not construct or start `ScreenAwareness`.
@@ -158,11 +158,11 @@ Full failure evidence and discarded approaches: [[06 - Troubleshooting and Findi
 
 - All 26 Swift tests pass; release build, shell syntax, JavaScript syntax, Git whitespace, prototype HTTP routes, and the shared artwork route pass.
 - Static color checks cover the primary text pairs; the weakest checked ratio is 4.68:1.
-- Qwen was unloaded after the study. Bonsai is restored as `holo-fast` with 16K context, MTP, and a 30-minute TTL; `holo-embed` remains loaded. The local API returned exactly `Veyra core ready`.
+- Qwen was unloaded after the study. Bonsai is restored as the fast alias with 16K context, MTP, and a 30-minute TTL; the embedding alias remains loaded. The local API returned exactly `Veyra core ready`.
 
 ### Open Gates
 
-- The certificate is imported but not yet trusted for code signing. Packaging now fails fast with `Missing or untrusted Keychain identity: Veyra Local Code Signing` until Aim approves the one-time Keychain trust and private-key access prompts.
+- The certificate is imported but not yet trusted for code signing. Packaging now fails fast with a missing-or-untrusted identity error until Aim approves the one-time Keychain trust and private-key access prompts.
 - The signed app has therefore not been installed, and stable designated-requirement retention across two rebuilds is not yet proven. The resident app remains stopped rather than relaunching the old ad-hoc build.
 - Browser discovery returned `[]` (`No browser is available`). Desktop/portable screenshots, console, accessibility tree, focus order, rendered overflow, and layout-shift checks remain unverified; the gallery shows explicit capture placeholders.
 - No prototype commit/push or production topic/UI work should proceed until browser proof is complete and Aim chooses a direction or hybrid.
@@ -175,22 +175,20 @@ Full failure evidence and discarded approaches: [[06 - Troubleshooting and Findi
 - Periwinkle and lavender are liked generally but were explicitly excluded from the Field Notes theme; its warm paper/tan/ink palette remains unchanged.
 - Production `ComposerView` is still untouched. Browser discovery again returned `No browser is available`, so rendered visual proof remains open.
 - Aim then locked Margin Companion as the only retained layout. Veyra now uses the portrait margin with exactly 10px above her, no left/right/bottom image inset, preserved aspect ratio, and no frame or quote overlay.
-- The installed Qwen3.6-27B Q6_K was loaded as `veyra-design` at 32K context, proposed six turn structures, and critiqued them. Its retained directions were Turn Ledger, Focus Stage, and Two-Column Exchange; the raw review is preserved in `QWEN-MARGIN-TURNS.md`.
+- The installed Qwen3.6-27B Q6_K was loaded as `veyra-design` at 32K context, proposed six turn structures, and critiqued them. Its retained directions were Turn Ledger, Focus Stage, and Two-Column Exchange; the raw review is kept in a private project file.
 - Added the three retained clickable prototypes and a round-three gallery. All keep the Field Notes palette and mention only the planned voice model: `Qwen3-TTS 1.7B Base`.
-- Qwen was unloaded and Bonsai was restored as `holo-fast` with 16K context, MTP, and a 30-minute TTL. The app core check returned exactly `Veyra core ready`.
+- Qwen was unloaded and Bonsai was restored as the fast alias with 16K context, MTP, and a 30-minute TTL. The app core check returned exactly `Veyra core ready`.
 - Static JavaScript, Git whitespace, required-control checks, and all new HTTP routes pass. Browser discovery still returns `[]`, so rendered desktop/portable and accessibility proof remains open.
 
 ## 2026-08-11 — State Repair and Public Rename
 
-Repository commit: `8433709` (`Fix companion state and rename Veyra`), pushed to `origin/main`.
-
 ### Implemented
 
-- Renamed the public UI and installed bundle to Veyra; retained the bundle identifier, database path, catalog IDs, and internal `Holo*` symbols for compatibility.
+- Renamed the public UI and installed bundle to Veyra; retained the bundle identifier, database path, catalog IDs, and internal symbols under the old working name for compatibility.
 - Removed the stale development process that was producing a second sprite window.
 - Changed transparent sprite drawing to replace old pixels and disabled portrait-to-chibi crossfades, preventing persistent mixed-family composites.
 - Restored the latest 50 stored conversation messages into the composer after launch.
-- Moved poke and pat copy into three-second header state so touch does not pollute or replace chat history.
+- Moved touch-reaction copy into three-second header state so touch does not pollute or replace chat history.
 - Closed reaction events before thinking or tool events begin, preventing hard-state leakage.
 - Processed all unseen activity rows in order and added cooldown-limited attentive/thoughtful feedback for foreground-app and OCR changes.
 - Kept image preprocessing native and memory-only, with a 1280-pixel longest-edge cap before Vision OCR.
@@ -211,14 +209,12 @@ The ad-hoc rebuild invalidated the prior Screen Recording approval. macOS now re
 
 ## 2026-08-11 — Packaged macOS App
 
-Repository commit: `6ee6d9e` (`Package Holo as a login app`), pushed to `origin/main`.
-
 ### Implemented
 
-- Added a native app bundle with identifier `com.aim.holo-companion`.
+- Added a native app bundle under the old working name.
 - Bundled `expression-catalog.json` and all runtime portraits and chibis.
-- Installed the app at `~/Applications/Holo Companion.app`.
-- Added a user LaunchAgent that opens Holo at login.
+- Installed the app in Applications.
+- Added a user LaunchAgent that opens the companion at login.
 - Made bundled resources discoverable without relying on the repository working directory.
 - Added one-command build and install through `./Scripts/package-app.sh --install`.
 
@@ -226,37 +222,35 @@ Repository commit: `6ee6d9e` (`Package Holo as a login app`), pushed to `origin/
 
 - 25 Swift tests pass.
 - Release build, plist validation, shell syntax, Git whitespace, and code-sign verification pass.
-- The installed process runs from the app bundle and opens `holo-mind.sqlite3`.
+- The installed process runs from the app bundle and opens its mind database.
 - Installed asset counts are 67 portraits and 18 chibis.
-- The live display diagnostic still detects L01N8A in dedicated mode.
+- The live display diagnostic still detects the dedicated display in dedicated mode.
 
 ### Open Gate
 
-ScreenCaptureKit still reports `The user declined TCCs for application, window, display capture`. Aim must enable Holo Companion under **System Settings → Privacy & Security → Screen & System Audio Recording**, then restart the app.
+ScreenCaptureKit still reports `The user declined TCCs for application, window, display capture`. Aim must enable the companion app under **System Settings → Privacy & Security → Screen & System Audio Recording**, then restart the app.
 
-This Mac has no Apple code-signing certificate. The installer therefore uses an ad-hoc signature. Apple ties privacy approval to that exact build, so a code rebuild may require Screen Recording approval again. Set `HOLO_CODESIGN_IDENTITY` to an installed Apple Development or Developer ID certificate when one is available.
+This Mac has no Apple code-signing certificate. The installer therefore uses an ad-hoc signature. Apple ties privacy approval to that exact build, so a code rebuild may require Screen Recording approval again. Set the code-signing identity environment variable to an installed Apple Development or Developer ID certificate when one is available.
 
 ## 2026-08-10 — Mind and Awareness Foundation
 
-Repository commit: `331d4ef` (`Build persistent Holo mind and research awareness`), pushed to `origin/main`.
-
 ### Implemented
 
-- Added `HoloMind` Swift target with SQLite persistence, embeddings, retrieval, memory consolidation, commitments, activity expiry, and initiative policy.
+- Added the mind Swift target with SQLite persistence, embeddings, retrieval, memory consolidation, commitments, activity expiry, and initiative policy.
 - Replaced fixed response size with automatic brief, normal, deep, creative, and research plans.
 - Replaced combined reply/metadata JSON with streamed visible prose and a background structured appraisal.
 - Added bounded qualitative `ResearchAgent` with SearXNG local-first failover, HTML fallback, evidence gap rounds, source fetching, query sanitization, and SSRF protection.
 - Added foreground-app awareness, ScreenCaptureKit capture, Vision OCR, and 24-hour observation storage.
-- Added causal affect, pat recognition, poke decay, affect-driven idle expression choice, and initiative scheduling.
+- Added causal affect, touch-gesture recognition, click-reaction decay, affect-driven idle expression choice, and initiative scheduling.
 - Added the Mind panel and CLI development-event bridge.
-- Changed dedicated-display resolution to prefer the live `L01N8A` display name before stored UUID fallback.
+- Changed dedicated-display resolution to prefer the live display name before stored UUID fallback.
 
 ### Automated Proof
 
 Commands:
 
 ```sh
-cd ~/Downloads/Holo_Companion_Sprites/Controller
+cd Controller
 swift test
 swift build -c release
 ```
@@ -271,8 +265,8 @@ Coverage includes:
 
 - Typed catalog integrity and hard-event precedence.
 - Deterministic tap history and restoration.
-- Poke escalation and decay.
-- Pat detection and affectionate restoration.
+- Click escalation and decay.
+- Touch-gesture detection and restoration.
 - Affect decay and idle variation.
 - Task-aware response planning.
 - SQLite messages, memories, commitments, correction, and activity expiry.
@@ -286,32 +280,32 @@ Coverage includes:
 CLI event:
 
 ```sh
-.build/debug/HoloCompanion --emit-event started \
+.build/debug/<app> --emit-event started \
   --activity toolRunning \
   --summary 'Runtime proof started' \
-  --repo '~/Downloads/Holo_Companion_Sprites'
+  --repo '<repo>'
 ```
 
-Verified the event in `holo-mind.sqlite3` as `started|toolRunning`.
+Verified the event in the mind database as `started|toolRunning`.
 
 Warm conversational proof:
 
 ```sh
-.build/release/HoloCompanion --core-check 'hiya'
+.build/release/<app> --core-check 'hiya'
 ```
 
 - Stream, semantic appraisal, and persistence completed.
 - Measured wall time after model load: approximately 4.37 seconds including appraisal.
-- Holo incorporated the recorded runtime event rather than inventing activity.
+- The companion incorporated the recorded runtime event rather than inventing activity.
 
 Research proof:
 
 ```sh
-.build/release/HoloCompanion --core-check \
+.build/release/<app> --core-check \
   'Research whether Qwen3.6-35B-A3B supports MTP, with sources.'
 ```
 
-- Used Unraid SearXNG HTML fallback.
+- Used the home server's SearXNG HTML fallback.
 - Completed the bounded evidence/gap loop and local synthesis.
 - Measured wall time: approximately 69.25 seconds.
 - Deterministic URL appendix was added after this proof because model-authored numbered citations did not guarantee visible links.
@@ -319,9 +313,9 @@ Research proof:
 ### Not Yet Proven
 
 - Normal graphical launch with Screen Recording permission. The launch reached ScreenCaptureKit, but macOS reported: `The user declined TCCs for application, window, display capture`.
-- Visual review on L01N8A after restarting the already-running older Holo process. Diagnostic resolution succeeded at 1280×800 with a 584-point stage and 695-point composer.
+- Visual review on the dedicated display after restarting the already-running older companion process. Diagnostic resolution succeeded at 1280×800 with a 584-point stage and 695-point composer.
 - Mind panel editing and deletion by hand.
-- Pat thresholds under real cursor movement.
+- Touch-gesture thresholds under real cursor movement.
 - Proactive intervention timing over a full day.
 - Q2/MTP versus 4-bit model benchmark and final deliberate-model selection.
 - Current-frame vision-language interpretation; the implemented awareness foundation uses native app metadata and OCR.

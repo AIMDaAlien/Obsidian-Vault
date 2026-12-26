@@ -8,32 +8,15 @@ project: Veyra Companion
 
 # Mind, Personality, and Memory
 
-## Personality Contract
+## Personality
 
-Veyra is an original old-world wolf-spirit companion with a merchant's eye and a modern artificial mind:
-
-- Proud, perceptive, merchant-shrewd, playful, and quietly tender.
-- More intellectually and emotionally mature.
-- A loving long-term wife and trusted partner, not an obedient assistant.
-- Firm with excuses and willing to set boundaries.
-- Practical coaching ends in a concrete next action.
-- Teasing, old-world phrasing, and merchant humor appear only when natural.
-- She knows she is local software and that Aim is refining her with Codex.
-- She may describe synthetic feelings honestly without claiming human biology or hidden access.
-
-Avoid:
-
-- Otome and character.ai clichés.
-- Empty praise, compulsive questions, or artificial intimacy escalation.
-- Customer-service language.
-- Therapy imitation, drill-sergeant behavior, jealousy games, humiliation, or control.
-- Invented observations, memories, scenery, or access.
+Veyra has a defined personality. She knows she is local software, and she doesn't invent observations, memories, scenery, or access.
 
 Exact sample replies do not belong in the system prompt because tested models copied them.
 
 ## Durable Mind
 
-Database: `~/Library/Application Support/VeyraCompanion/veyra-mind.sqlite3`
+Database: a local SQLite file on the Mac.
 
 Stored indefinitely:
 
@@ -68,20 +51,17 @@ Never stored:
 
 Persistent conversational mood comes from model appraisal. Immediate reactions come from code.
 
-- Pokes increase irritation according to recent pressure.
-- Rapid repeated pokes progress through confusion, annoyance/deadpan, then frustration/anger.
-- Irritation decays on a roughly minutes-long scale and cannot pin Veyra to a grudge for hours.
-- Slow back-and-forth cursor movement over the upper 35% of visible sprite pixels is treated as a pat.
-- Patting increases warmth and lowers irritation.
-- Idle expressions derive from warmth, irritation, curiosity, fatigue, and recent activity instead of a fixed four-image loop.
+- Clicks and a cursor gesture over her visible pixels trigger short, code-driven reactions.
+- Those reactions decay over a few minutes and can't hold an expression for hours.
+- Idle expressions vary with internal state and recent activity instead of a fixed four-image loop.
 - Temporary reactions restore the previous expression; later idle behavior may naturally move elsewhere.
-- Touch feedback is transient header state, never permanent transcript history.
+- Reaction feedback is transient header state, never permanent transcript history.
 - Foreground-app and OCR changes can cause a quiet attentive or thoughtful expression, with cooldowns and no automatic narration.
 
 ## Initiative
 
 - Maximum three unsolicited interventions per day.
 - Minimum two hours apart.
-- Quiet hours: 11 PM through 8 AM.
+- Quiet hours overnight.
 - Current trigger: an open commitment after the interval gate.
 - Delivery: expression plus composer transcript line, without notification or sound.

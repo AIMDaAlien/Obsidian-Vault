@@ -2,7 +2,7 @@
 type: moc
 category: Meta
 tags: [meta, moc, benchmark]
-updated: 2026-10-19
+updated: 2026-11-28
 publish: true
 created: 2026-10-12
 machine: bigrig
@@ -13,6 +13,10 @@ title: "Benchmarks"
 The measurement layer: how it is done, what it scored, and every raw result page.
 
 **Vault:** [[Vault Map]]
+
+## 2026-11-28 — FlashNext on the V100
+
+[[Strata V100 FlashNext optimization review — 2026-11-28]] covers the expanded 36-case suite, passes within wall-clock budgets, 80K–180K retrieval and replay, and the matched Inkling Q8 coding run.
 
 ## 2026-10-19 — Tesla V100 optimization showcase
 

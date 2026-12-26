@@ -1,7 +1,7 @@
 ---
 type: index
 topic: Qwen3.8 Rig
-updated: 2026-10-17
+updated: 2026-11-28
 category: Models & Serving
 tags: [model, rig, serving, index]
 publish: true
@@ -10,6 +10,9 @@ machine: bigrig
 title: "Qwen3.8 Rig"
 ---
 # Qwen3.8 Rig
+
+> [!info] Current FlashNext serving profile (2026-11-28)
+> The production FlashNext IQ3_S endpoint is on the V100 at `127.0.0.1:8083` with 192K context. See [[Strata V100 FlashNext optimization review — 2026-11-28]] for the current profile and the latest comparisons. The September hardware and serving entries below describe the earlier rig.
 > [!warning] Correction (2026-10-17)
 > This page lists port 8080 as the Qwen daily model. Later notes put Flash on :8080 ([[Desktop Session Persistence]]) and Strata on :8083 ([[Strata V100 setup and benchmarks — 2026-10-13]]). Port map verified on this machine 2026-10-17 with `ss -ltnp`: :8081 is the Philosopher harness and :8082 the Philosopher bridge; nothing is listening on :8080 or :8083 (the llama-server, llama-server-flash and unbiasedstrata user units are installed but disabled and inactive).
 

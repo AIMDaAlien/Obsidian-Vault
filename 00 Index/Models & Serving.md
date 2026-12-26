@@ -2,7 +2,7 @@
 type: moc
 category: Meta
 tags: [meta, moc, models, serving]
-updated: 2026-10-17
+updated: 2026-11-28
 publish: true
 created: 2026-09-23
 machine: bigrig
@@ -19,6 +19,7 @@ Which models exist, where they run, the exact flags, and how the fleet is switch
 
 ## Index and hosts
 
+- [[Strata V100 FlashNext optimization review — 2026-11-28]] — verified FlashNext GSQ-RCO IQ3_S on the V100 at `127.0.0.1:8083`, plus the latest engine and model comparisons.
 - [[Qwen3.8 Rig]] — the rig's index note: daily driver, file hashes, serving regimes (`llama-switch mtp/deep/split`).
 - [[Unraid LLM Control Center]] — the Unraid box (<lan-ip>): roster/compose swap mechanics, `-ncmoe`, `REASONING_BUDGET` override, SSH-is-flaky/API-on-:18080.
 

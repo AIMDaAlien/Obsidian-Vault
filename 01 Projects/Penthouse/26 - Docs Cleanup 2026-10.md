@@ -2,7 +2,7 @@
 tags: [penthouse, docs, cleanup, obsidian, handoff]
 created: 2026-10-12
 updated: 2026-10-12
-publish: false
+publish: true
 project: Penthouse
 ---
 

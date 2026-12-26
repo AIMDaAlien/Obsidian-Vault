@@ -12,6 +12,9 @@ title: "Strata Bench"
 > **Featured project:** [[Strata RTX 3060 Optimization Showcase]] — accepted **16.58% less response time** across six long-context workloads, with the confidence interval, evidence figures and rejected expert-kernel follow-up.
 > **Featured project:** [[Strata V100 Optimization Showcase]] — one day of paired A/B on the Tesla V100: short decode **67 → 90 tok/s**, 80K prefill **873 → 1,284 tok/s**, task-suite median **37.2 → 29.6 s**, CPU 85 → 66 °C, with the seven rounds, the soak and the rejected levers.
 
+## 2026-11-28 — FlashNext engine and quant comparison
+
+[[Strata V100 FlashNext optimization review — 2026-11-28]] records the production fork's **35/36** diagnostic passes and upstream Strata's **161 s → 135 s** fresh 180K result with the same IQ3_S weights. It also records the Unsloth Q4 comparison, the matched Inkling results, and the prefill, cache, and drafter tests to run next.
 
 ## 2026-10-25 — V100 update: conversation cache, 150 W, upstream 0.2.6 checked
 

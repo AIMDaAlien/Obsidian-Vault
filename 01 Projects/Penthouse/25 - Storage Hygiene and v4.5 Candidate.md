@@ -2,7 +2,7 @@
 tags: [penthouse, storage, media, retention, quota, release]
 created: 2026-10-12
 updated: 2026-10-12
-publish: false
+publish: true
 project: Penthouse
 ---
 

@@ -10,8 +10,6 @@ project: Veyra Companion
 
 ## Canonical Asset Structure
 
-Repository: `~/Downloads/Veyra_Companion_Sprites`
-
 ```text
 Assets/
 ├── Originals/     # 85 protected source images
@@ -31,13 +29,13 @@ The current mind implementation does not modify any image asset or expression ca
 - Low-confidence appraisal preserves the current expression.
 - Ordinary conversation prefers portraits.
 - Chibis represent sustained action, props, idle behavior, or strong physical reaction.
-- Opposing portrait moods may transition through `veyracontent`.
-- Clicking is deterministic from session, tap count, current mood, current activity, and pressure.
-- Patting uses the affectionate portrait family and restores afterward.
+- Opposing portrait moods may transition through a neutral portrait.
+- Click reactions are deterministic from session, click count, current mood, and current activity.
+- The touch gesture uses its own portrait family and restores afterward.
 
-## L01N8A Dedicated Layout
+## Dedicated Display Layout
 
-- Detect screen by the name `L01N8A`, then persist its UUID.
+- Detect the screen by its display name, then persist its UUID.
 - Use the actual `NSScreen.frame`; do not assume pixel-to-point scaling.
 - One borderless full-screen-sized window.
 - Veyra begins at 0 points from the left edge.
@@ -47,7 +45,7 @@ The current mind implementation does not modify any image asset or expression ca
 - Composer remains visible.
 - The dedicated screen and all Veyra windows are excluded from screen capture.
 
-Diagnostic proof on 2026-08-10 detected L01N8A at 1280×800 points and resolved:
+Diagnostic proof on 2026-08-10 detected the dedicated display at 1280×800 points and resolved:
 
 - Window: 1280×800.
 - Veyra stage: 584×800.
@@ -65,5 +63,5 @@ Diagnostic proof on 2026-08-10 detected L01N8A at 1280×800 points and resolved:
 
 - Restart the currently running older Veyra process onto the new release binary.
 - Confirm the composer remains readable at the real frame size.
-- Confirm pat hit region matches Veyra's head rather than transparent or accessory pixels.
-- Grant Screen Recording permission, then confirm ScreenCaptureKit excludes L01N8A and every Veyra window.
+- Confirm the touch-gesture hit region matches the intended region rather than transparent or accessory pixels.
+- Grant Screen Recording permission, then confirm ScreenCaptureKit excludes the dedicated display and every Veyra window.

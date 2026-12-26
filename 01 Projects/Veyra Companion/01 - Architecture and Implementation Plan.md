@@ -24,9 +24,9 @@ flowchart LR
     Awareness --> Router
     Router --> Research[Bounded research agent]
     Research --> LocalSearX[Local SearXNG]
-    Research --> UnraidSearX[Unraid SearXNG fallback]
-    Router --> Fast[LFM2.5-VL-3B bundled worker :8112]
-    Router --> Deep[Qwen3.8-27B external worker :8110]
+    Research --> HomeSearX[Home server SearXNG fallback]
+    Router --> Fast[LFM2.5-VL-3B bundled worker]
+    Router --> Deep[Qwen3.8-27B external worker]
     Fast --> Stream[Streamed written reply]
     Deep --> Stream
     Stream --> TTS[Fish S2 Pro bundled worker]
@@ -56,12 +56,12 @@ flowchart LR
 
 | Lane | Model | Endpoint | Notes |
 |---|---|---|---|
-| Brief, normal, proactive, visual awareness | `LiquidAI/LFM2.5-VL-3B-MLX-4bit` | `127.0.0.1:8112` | Bundled MLX worker started, warmed, and terminated with Veyra; 32K context |
-| Deep, creative, research | `qwen3.8-27b-4bit` | `127.0.0.1:8110` | External Rapid-MLX service; Veyra checks and warns but does not manage it |
-| Embeddings | Nomic Embed Text v1.5 as `veyra-embed` | `127.0.0.1:1234` | LM Studio remains embeddings-only |
+| Brief, normal, proactive, visual awareness | `LiquidAI/LFM2.5-VL-3B-MLX-4bit` | Local loopback | Bundled MLX worker started, warmed, and terminated with Veyra; 32K context |
+| Deep, creative, research | `qwen3.8-27b-4bit` | Local loopback | External Rapid-MLX service; Veyra checks and warns but does not manage it |
+| Embeddings | Nomic Embed Text v1.5 as `veyra-embed` | Local loopback | LM Studio remains embeddings-only |
 
 - Qwen3.5-4B and Bonsai are removed from the runtime. Conversation allowlisting is split by lane: fast accepts only `lfm2.5-vl-3b` and deliberate accepts only `qwen3.8-27b`; Heretic and legacy Qwen remain blocked.
-- Research continues through `ResearchAgent`, using Qwen3.8 on `8110`.
+- Research continues through `ResearchAgent`, using Qwen3.8.
 - When a screenshot exists, LFM2.5-VL-3B writes a short factual screen description into `awarenessContext`. The image is not sent to Qwen3.8.
 - Before `ResearchAgent.run`, Veyra shows a non-blocking warning: “Close heavy apps before research.”
 
@@ -73,7 +73,7 @@ flowchart LR
 - Audio playback is allowed only when CoreAudio reports an eligible external output. Built-in routes, including MacBook Pro Speakers, always fail closed.
 - The worker is bundled under `Contents/Resources/SpeechWorker`; the model weights and Python environment remain in their existing external caches.
 - Measured cold warm is about 3.3–3.9 seconds; warmed short replies are about 2.6–5.8 seconds at roughly 0.6× real time.
-- The cached `mlx-community/fish-audio-s2-pro-8bit` was benchmarked on isolated port `8124`. It passed format, clipping, and speed checks, but failed the warm gate at `4.05s` versus the required `<= 3.5s`, so the default remains `mlx-community/fish-audio-s2-pro`.
+- The cached `mlx-community/fish-audio-s2-pro-8bit` was benchmarked on an isolated port. It passed format, clipping, and speed checks, but failed the warm gate at `4.05s` versus the required `<= 3.5s`, so the default remains `mlx-community/fish-audio-s2-pro`.
 
 ## Response Budgets
 
@@ -93,8 +93,8 @@ These are safety ceilings, not target lengths. There is no universal 180-token c
 
 - Packaged app installation and login startup are complete.
 - Approve Screen Recording permission.
-- Verify L01N8A exclusion, 0-point left margin, 15-point composer gap, streaming, Mind panel, and text sizing.
-- Tune pat distance/speed only from physical use.
+- Verify dedicated-display exclusion, 0-point left margin, 15-point composer gap, streaming, Mind panel, and text sizing.
+- Tune touch-gesture distance/speed only from physical use.
 
 ### Phase 2 — Small-model replacement resolved
 
@@ -115,4 +115,4 @@ These are safety ceilings, not target lengths. There is no universal 180-token c
 - SearXNG failover and HTML fallback work.
 - Raw frames are absent from disk and outbound requests.
 - Installed-app smoke verifies `/v1/warm` returns `204`, brief/proactive replies speak only on eligible external output, and normal/deep/research remain silent.
-- Aim approves the physical display, personality, pat behavior, and selected model.
+- Aim approves the physical display, personality, touch behavior, and selected model.

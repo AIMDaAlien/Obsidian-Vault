@@ -1,11 +1,18 @@
 ---
 tags: [penthouse, v5, redesign, theme, design-system]
 created: 2026-05-14
+updated: 2026-10-31
 publish: true
 project: Penthouse
 ---
 
 # V5 Redesign
+
+## In plain words
+
+This note is about the app's look. Before this work, The Penthouse had one dark colour scheme that was wired in by hand. This redesign gave it a proper system: five named themes, each with a light and a dark version, and one set of colour "tokens" that every screen reads from. The practical result is that you can pick a theme that suits you, switch between light and dark (or follow your device), and the app stays consistent everywhere instead of looking slightly different on each page.
+
+The later 5.0 overhaul builds on this foundation and goes much further (themed worlds, new sign-in screens, a reworked chat). That story continues in [[27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1]] and [[28 - 5.0.0-alpha.1 Live and Phases 3 to 6]].
 
 Complete visual redesign of The Penthouse frontend. Replaced the legacy dark-only palette with a proper design system: 5 themes × 2 modes, inline token binding, and a consistent OKLCH-based color strategy.
 

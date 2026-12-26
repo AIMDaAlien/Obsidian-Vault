@@ -22,6 +22,7 @@ The agent layer: Hermes, opencode, dsh, the swarm view, and routing.
 - [[Clickable File Paths in the Terminal]]: agents are told to print full paths, and Ctrl+click on any path in their output shows the file in the file manager or opens the note in Obsidian.
 - [[Bolero]] (Clop for Linux): `bolero drag FILE` hands a file an agent produced to the user as a card they can drag into a browser or chat (terminals can't drag files); the global agent instructions tell agents to use it.
 - [[RAFT Laya Router]] — Laya 421M System-1 decider in front of the model tiers: 40-task labels, T=0.5 calibration (ECE 0.216 → 0.111), act@conf≥0.6 policy, cost measurement.
+- [[Lilac Search]]: every agent reaches the web through one self-hosted search + fetch gateway in front of SearXNG; two blind A/B rounds kept v1's ranking, and prefetch halved the agent's wait.
 
 ## Relevance
 

@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, rebuild, knowledge-base, obsidian, decision-record, website-rebuild]
 created: 2026-03-05
-updated: 2026-10-12
+updated: 2026-11-09
 publish: true
 project: Penthouse
 featured: 1
@@ -10,6 +10,14 @@ blurb: "Penthouse is a chat app I rebuilt from the ground up so I'd actually und
 ---
 
 # The Penthouse Rebuild Knowledge Hub
+
+## In plain words
+
+The Penthouse is a private chat app for a small circle of people: friends, a club, a family, a small team. It runs on one computer that the owner controls instead of on a company's servers, so the messages and photos stay with the people who use it. You open it in a browser or add it to your phone's home screen like any other app.
+
+These notes are the project's memory. They explain what was built, in what order, why each decision was made, and what went wrong along the way. They are written so that someone who is not a programmer can follow the story, with the technical detail kept underneath for anyone who wants it.
+
+Where things stand today (November 2026): 5.0.0-alpha.3 is live. All the features of the 5.0 overhaul are in, from the themed worlds and sign-in doors to the chat screen, the admin panel, reports and groups with their own admins, rules and emotes. What's left before 5.0.0 is polish, a real test of restoring the database from a backup, and a quiet week. See [[29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12]] for the latest.
 
 This vault is the "what we built and why" map for people joining the project later.
 
@@ -44,6 +52,8 @@ This vault is the "what we built and why" map for people joining the project lat
 25. [[25 - Storage Hygiene and v4.5 Candidate]] - retention, purge jobs, quota, GIF re-encode (PR #37, 2026-10)
 26. [[26 - Docs Cleanup 2026-10]] - stale handoffs and prompts out of the repo, living docs folded (2026-10-12)
 27. [[27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1]] - 4.5.0-alpha.1 live and tagged, release/5.0 holds phase 1 + release ticket, search-visibility decision (2026-10-29)
+28. [[28 - 5.0.0-alpha.1 Live and Phases 3 to 6]] - 5.0's first slice deployed, phases 3 to 5 as stacked PRs, phase 6 (chat) in progress, host outage and branch pruning (2026-10-31)
+29. [[29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12]] - alpha.2 and alpha.3 live, security hotfix, phases 7 to 12 (people, settings, admin, reports, groups of your own), review split, road to 5.0.0 (2026-11-09)
 
 ### Archives (private, not published)
 

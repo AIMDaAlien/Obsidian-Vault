@@ -68,8 +68,6 @@
 - path: "01 Projects/RAFT Laya Router/RAFT Laya Router.md"
   featured: 52
   summary: "A small AI that decides which bigger AI should do a job, and only acts when confident; tested honestly, savings were modest."
-- path: "markdown practice.md"
-  publish: false
 - path: "01 Projects/Strata/Strata Bench.md"
   add_tags: [benchmark, strata, local-ai]
 - path: "03 AI and Local Models/Benchmarks/HF Trending Models Survey.md"
@@ -140,3 +138,5 @@
   add_tags: [gpu, hardware]
 - path: "02 Homelab/Hardware/GPU-Overclock-Research.md"
   add_tags: [gpu, hardware]
+- path: "01 Projects/Mining/GPU mining — V100 + RX 9060 XT — 2026-10-21.md"
+  publish: true

@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, production, auth, registration, backend, hardening]
 created: 2026-06-15
-publish: false
+publish: true
 project: Penthouse
 ---
 

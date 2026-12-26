@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, nocturne, svelte, chat, media, responsive, working-tree]
 created: 2026-06-15
-publish: false
+publish: true
 project: Penthouse
 ---
 

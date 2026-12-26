@@ -1,7 +1,7 @@
 ---
 tags: [android, hardware, troubleshooting, flashing, edl, qualcomm, lg, lgup, adb, dac, repair, session-log]
 created: 2026-04-01
-publish: false
+publish: true
 ---
 
 # Troubleshooting Report: The Great LG G8 ThinQ (G820TM) Resurrection

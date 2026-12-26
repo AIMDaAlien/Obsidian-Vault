@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, pwa, architecture, sveltekit, design-decisions]
 created: 2026-04-05
-publish: false
+publish: true
 project: Penthouse
 ---
 
