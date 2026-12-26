@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:37:18Z",
+  "generated_at": "2026-12-26T16:38:40Z",
   "tree": [
     {
       "path": "Index.md",
@@ -194,6 +194,14 @@
       "type": "file"
     },
     {
+      "path": "01 Projects/Lilac Search",
+      "type": "dir"
+    },
+    {
+      "path": "01 Projects/Lilac Search/Lilac Search.md",
+      "type": "file"
+    },
+    {
       "path": "01 Projects/Local Language Engine",
       "type": "dir"
     },
@@ -339,6 +347,14 @@
     },
     {
       "path": "01 Projects/Penthouse/27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Penthouse/28 - 5.0.0-alpha.1 Live and Phases 3 to 6.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Penthouse/29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12.md",
       "type": "file"
     },
     {
@@ -566,6 +582,10 @@
       "type": "dir"
     },
     {
+      "path": "01 Projects/Strata/Gyro versus Flash — benchmark and Veyra — 2026-11-12.md",
+      "type": "file"
+    },
+    {
       "path": "01 Projects/Strata/Strata Bench.md",
       "type": "file"
     },
@@ -591,6 +611,10 @@
     },
     {
       "path": "01 Projects/Strata/Strata V100 update — 2026-10-25.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Strata/Veyra adaptive thinking — implementation handoff — 2026-11-12.md",
       "type": "file"
     },
     {
@@ -886,6 +910,42 @@
       "type": "file"
     },
     {
+      "path": "01 Projects/Veyra Companion/Building Veyra",
+      "type": "dir"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/00 - Building Veyra.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/01 - Where She Started.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/02 - Her Brain and Memory.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/03 - Her Voice and Hearing.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/04 - Her Eyes and the Coach.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/05 - Her Body.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/06 - Her Look.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Veyra Companion/Building Veyra/Assets",
+      "type": "dir"
+    },
+    {
       "path": "02 Homelab",
       "type": "dir"
     },
@@ -963,6 +1023,10 @@
     },
     {
       "path": "02 Homelab/Overview/02 - Network Map.md",
+      "type": "file"
+    },
+    {
+      "path": "02 Homelab/Overview/03 - How My Server Stores Stuff.md",
       "type": "file"
     },
     {
@@ -1894,6 +1958,34 @@
       "type": "dir"
     },
     {
+      "path": "home",
+      "type": "dir"
+    },
+    {
+      "path": "home/aim",
+      "type": "dir"
+    },
+    {
+      "path": "home/aim/bench",
+      "type": "dir"
+    },
+    {
+      "path": "home/aim/bench/gyro-comparison",
+      "type": "dir"
+    },
+    {
+      "path": "home/aim/bench/gyro-comparison/thinking-bench",
+      "type": "dir"
+    },
+    {
+      "path": "home/aim/bench/gyro-comparison/thinking-bench/FINAL-ASSESSMENT.md",
+      "type": "file"
+    },
+    {
+      "path": "home/aim/bench/gyro-comparison/thinking-bench/VEYRA-LATENCY-RESEARCH.md",
+      "type": "file"
+    },
+    {
       "path": "images",
       "type": "dir"
     }
@@ -1950,7 +2042,7 @@
         "moc",
         "benchmark"
       ],
-      "updated": "2026-10-19",
+      "updated": "2026-11-28",
       "publish": true,
       "created": "2026-10-12",
       "machine": "bigrig",
@@ -1996,7 +2088,7 @@
         "models",
         "serving"
       ],
-      "updated": "2026-10-17",
+      "updated": "2026-11-28",
       "publish": true,
       "created": "2026-09-23",
       "machine": "bigrig",
@@ -2021,7 +2113,7 @@
     "00 Index/Qwen3.8 Rig.md": {
       "type": "index",
       "topic": "Qwen3.8 Rig",
-      "updated": "2026-10-17",
+      "updated": "2026-11-28",
       "category": "Models & Serving",
       "tags": [
         "model",
@@ -2437,6 +2529,26 @@
       "title": "Ironmind - Hub",
       "updated": "2026-10-18"
     },
+    "01 Projects/Lilac Search/Lilac Search.md": {
+      "type": "project-showcase",
+      "topic": "Lilac Search",
+      "category": "Agents & Tooling",
+      "created": "2026-10-25",
+      "updated": "2026-11-27",
+      "tags": [
+        "lilac-search",
+        "searxng",
+        "mcp",
+        "agents",
+        "homelab",
+        "search",
+        "evaluation",
+        "showcase"
+      ],
+      "publish": true,
+      "machine": "bigrig",
+      "title": "Lilac Search: self-hosted web access for my agents"
+    },
     "01 Projects/Local Language Engine/00 - Project Overview.md": {
       "tags": [
         "hardware-constraints",
@@ -2525,7 +2637,7 @@
       ],
       "created": "2026-10-21",
       "updated": "2026-10-23",
-      "publish": false,
+      "publish": true,
       "machine": "bigrig",
       "title": "GPU mining — V100 + RX 9060 XT — 2026-10-21"
     },
@@ -2539,7 +2651,7 @@
         "website-rebuild"
       ],
       "created": "2026-03-05",
-      "updated": "2026-10-12",
+      "updated": "2026-11-09",
       "publish": true,
       "project": "Penthouse",
       "featured": 1,
@@ -2819,10 +2931,10 @@
         "design-system"
       ],
       "created": "2026-05-14",
+      "updated": "2026-10-31",
       "publish": true,
       "project": "Penthouse",
-      "title": "V5 Redesign",
-      "updated": "2026-10-17"
+      "title": "V5 Redesign"
     },
     "01 Projects/Penthouse/21 - v4.2 Privacy Terms and Operator Trust.md": {
       "tags": [
@@ -2897,7 +3009,7 @@
       ],
       "created": "2026-10-12",
       "updated": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Storage Hygiene and the v4.5 Candidate"
     },
@@ -2911,7 +3023,7 @@
       ],
       "created": "2026-10-12",
       "updated": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Docs Cleanup, October 2026"
     },
@@ -2930,6 +3042,38 @@
       "project": "Penthouse",
       "summary": "4.5.0-alpha.1 went live, the first slice of the 5.0 redesign merged, and people search is about to become private by default.",
       "title": "v4.5.0-alpha.1 Deployed, 5.0 Phase 1 Merged"
+    },
+    "01 Projects/Penthouse/28 - 5.0.0-alpha.1 Live and Phases 3 to 6.md": {
+      "tags": [
+        "penthouse",
+        "release",
+        "deploy",
+        "v5",
+        "handoff"
+      ],
+      "created": "2026-10-31",
+      "updated": "2026-10-31",
+      "publish": true,
+      "visibility": "private",
+      "project": "Penthouse",
+      "summary": "5.0.0-alpha.1 (the new look and frame) is live; phases 3 to 5 of the redesign are stacked pull requests waiting on CI; phase 6 (the chat screen) is finished and is PR #84; the host had a morning outage and, on 2 November, a disk-pool hang that moved the site to the mini; old branches were pruned.",
+      "title": "5.0.0-alpha.1 Live, Phases 3 to 6"
+    },
+    "01 Projects/Penthouse/29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12.md": {
+      "tags": [
+        "penthouse",
+        "release",
+        "deploy",
+        "v5",
+        "handoff"
+      ],
+      "created": "2026-11-09",
+      "updated": "2026-11-09",
+      "publish": true,
+      "visibility": "private",
+      "project": "Penthouse",
+      "summary": "5.0.0-alpha.2 (phases 7 to 10, plus a security hotfix) went live on 5 November and 5.0.0-alpha.3 (phases 11 and 12, groups of your own) on 9 November, served from the failover mini; two web follow-ups are merged but their deploy waits on a changed SSH host key; the road to 5.0.0 is a restore test, a quiet week and a version bump.",
+      "title": "5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12"
     },
     "01 Projects/Penthouse/PWA-00 - Knowledge Hub.md": {
       "tags": [
@@ -2967,10 +3111,10 @@
         "ui-framework"
       ],
       "created": "2026-04-05",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "PWA Migration: Vue+Capacitor → SvelteKit",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Rebuild Archive/16 - PWA Architecture in Plain English.md": {
       "tags": [
@@ -2981,10 +3125,10 @@
         "design-decisions"
       ],
       "created": "2026-04-05",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "PWA Architecture in Plain English",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Rebuild Archive/17 - Tier 1 User Management Implementation.md": {
       "tags": [
@@ -2995,10 +3139,10 @@
         "implementation"
       ],
       "created": "2026-04-05",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Tier 1: User Management Implementation",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Rebuild Archive/18 - MVP Completeness Audit and Stabilization Plan.md": {
       "tags": [
@@ -3010,10 +3154,10 @@
         "testing"
       ],
       "created": "2026-04-05",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "MVP Completeness Audit & Stabilization Plan",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Rebuild Archive/19 - MVP Stabilization Implementation Tasks.md": {
       "tags": [
@@ -3025,10 +3169,10 @@
         "stabilization"
       ],
       "created": "2026-04-05",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "MVP Stabilization Implementation Tasks",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Rebuild Archive/20 - Production Hardening and Open Registration.md": {
       "tags": [
@@ -3040,10 +3184,10 @@
         "hardening"
       ],
       "created": "2026-06-15",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Production Hardening and Open Registration",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Rebuild Archive/22 - Nocturne UI and Chat Refresh.md": {
       "tags": [
@@ -3056,82 +3200,82 @@
         "working-tree"
       ],
       "created": "2026-06-15",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Nocturne UI and Chat Refresh",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Research 01 - Table Stakes.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Competitive Table-Stakes Analysis",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Research 02 - Differentiators.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Undifferentiated Differentiators",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Research 03 - Delight and Accessibility.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Delight, Micro-Interactions & Accessibility Innovations for The Penthouse",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Research 04 - Technical Enablers.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Technical Enablers & Platform Vision",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Research 05 - Synthesis Backlog.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Synthesized Feature Backlog",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Spec 2026-04-17 - Media Uploads.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Media Uploads — Design Spec",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Spec 2026-04-17 - Read Receipts Redesign.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Read Receipts Redesign — Design Spec",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Spec 2026-04-17 - Typing Indicators.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Typing Indicators — Design Spec",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Repo Archive/Spec 2026-04-23 - Desktop Nav and Monolith Routing.md": {
       "tags": [],
       "created": "2026-10-12",
-      "publish": false,
+      "publish": true,
       "project": "Penthouse",
       "title": "Desktop Nav & Monolith Routing — Design Spec",
-      "updated": "2026-10-17"
+      "updated": "2026-12-26"
     },
     "01 Projects/Penthouse/Self-Hosting/00 - Index.md": {
       "tags": [
@@ -3602,6 +3746,19 @@
       "summary": "A small AI that decides which bigger AI should do a job, and only acts when confident; tested honestly, savings were modest.",
       "updated": "2026-10-18"
     },
+    "01 Projects/Strata/Gyro versus Flash — benchmark and Veyra — 2026-11-12.md": {
+      "tags": [
+        "strata",
+        "benchmarks",
+        "veyra",
+        "local-ai"
+      ],
+      "date": "2026-11-12",
+      "machine": "bigrig",
+      "publish": true,
+      "title": "Gyro versus Flash: what changed for Veyra?",
+      "updated": "2026-12-26"
+    },
     "01 Projects/Strata/Strata Bench.md": {
       "type": "benchmark-log",
       "topic": "Strata Bench",
@@ -3615,7 +3772,7 @@
       ],
       "machine": "bigrig",
       "title": "Strata Bench",
-      "updated": "2026-10-25"
+      "updated": "2026-12-26"
     },
     "01 Projects/Strata/Strata RTX 3060 Optimization Showcase.md": {
       "type": "project-showcase",
@@ -3724,6 +3881,14 @@
       "publish": true,
       "machine": "bigrig",
       "title": "Strata V100 update — 2026-10-25"
+    },
+    "01 Projects/Strata/Veyra adaptive thinking — implementation handoff — 2026-11-12.md": {
+      "tags": [],
+      "created": "2026-11-12",
+      "publish": true,
+      "machine": "bigrig",
+      "title": "Veyra adaptive thinking: implementation handoff",
+      "updated": "2026-12-26"
     },
     "01 Projects/Swarm Dashboard/Swarm Dashboard.md": {
       "type": "benchmark-log",
@@ -4394,7 +4559,6 @@
       "publish": true,
       "project": "Veyra Companion",
       "status": "Installed build; Qwen3.5-4B screen-aware fast lane, Qwen3.8-27B research lane, English-canonical text, and private Japanese Irodori speech",
-      "repository": "~/Documents/Projects/Veyra_Companion_Sprites",
       "platform": "macOS",
       "title": "Veyra Companion"
     },
@@ -4484,11 +4648,102 @@
         "acceptance"
       ],
       "created": "2026-09-02",
-      "updated": "2026-09-02",
+      "updated": "2026-12-06",
       "publish": true,
       "project": "Veyra Companion",
       "type": "progress-record",
       "title": "Current Progress and Acceptance"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/00 - Building Veyra.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "Building Veyra",
+      "updated": "2026-12-26"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/01 - Where She Started.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "01 - Where She Started",
+      "updated": "2026-12-26"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/02 - Her Brain and Memory.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "02 - Her Brain and Memory",
+      "updated": "2026-12-26"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/03 - Her Voice and Hearing.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "03 - Her Voice and Hearing",
+      "updated": "2026-12-26"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/04 - Her Eyes and the Coach.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "04 - Her Eyes and the Coach",
+      "updated": "2026-12-26"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/05 - Her Body.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "05 - Her Body",
+      "updated": "2026-12-26"
+    },
+    "01 Projects/Veyra Companion/Building Veyra/06 - Her Look.md": {
+      "tags": [
+        "local-ai",
+        "veyra",
+        "build-story"
+      ],
+      "created": "2026-11-03",
+      "publish": true,
+      "project": "Veyra Companion",
+      "series": "Building Veyra",
+      "title": "06 - Her Look",
+      "updated": "2026-12-26"
     },
     "02 Homelab/Homelab Index.md": {
       "tags": [
@@ -4755,6 +5010,22 @@
       "publish": true,
       "title": "Network Map",
       "updated": "2026-10-17"
+    },
+    "02 Homelab/Overview/03 - How My Server Stores Stuff.md": {
+      "tags": [
+        "homelab",
+        "storage",
+        "zfs",
+        "debian",
+        "hardware",
+        "backup",
+        "reliability"
+      ],
+      "created": "2026-12-25",
+      "publish": true,
+      "summary": "How my home server decides where to keep things: fast drives for busy stuff, two matching drives for photos, one huge drive for everything big.",
+      "title": "How My Server Stores Stuff",
+      "updated": "2026-12-26"
     },
     "02 Homelab/Raspberry Pi/Pi-hole Migration - RPi B+ to RPi 5 NVMe.md": {
       "tags": [
@@ -5109,9 +5380,9 @@
         "session-log"
       ],
       "created": "2026-04-01",
-      "publish": false,
+      "publish": true,
       "title": "Troubleshooting Report: The Great LG G8 ThinQ (G820TM) Resurrection",
-      "updated": "2026-10-18"
+      "updated": "2026-12-26"
     },
     "02 Homelab/Session Notes/2026-06-20 Unraid Hardware Swap ASRock B660M.md": {
       "tags": [
@@ -7077,6 +7348,22 @@
       "created": "2026-09-23",
       "machine": "bigrig",
       "title": "Hermes Install & Config Port"
+    },
+    "home/aim/bench/gyro-comparison/thinking-bench/FINAL-ASSESSMENT.md": {
+      "tags": [],
+      "created": "2026-11-12",
+      "publish": true,
+      "machine": "bigrig",
+      "title": "FINAL-ASSESSMENT",
+      "updated": "2026-12-26"
+    },
+    "home/aim/bench/gyro-comparison/thinking-bench/VEYRA-LATENCY-RESEARCH.md": {
+      "tags": [],
+      "created": "2026-11-12",
+      "publish": true,
+      "machine": "bigrig",
+      "title": "VEYRA-LATENCY-RESEARCH",
+      "updated": "2026-12-26"
     }
   },
   "links": {
@@ -7100,6 +7387,7 @@
       "Clickable File Paths in the Terminal",
       "Bolero",
       "RAFT Laya Router",
+      "Lilac Search",
       "Models & Serving",
       "Desktop Session Persistence",
       "Omarchy Plugins & Shell Widgets",
@@ -7108,6 +7396,7 @@
     ],
     "00 Index/Benchmarks.md": [
       "Vault Map",
+      "Strata V100 FlashNext optimization review — 2026-11-28",
       "Strata V100 Optimization Showcase",
       "Strata V100 tuning — 2026-10-18",
       "GPU mining — V100 + RX 9060 XT — 2026-10-21",
@@ -7168,6 +7457,7 @@
       "Desktop Session Persistence",
       "Strata V100 setup and benchmarks — 2026-10-13",
       "Vault Map",
+      "Strata V100 FlashNext optimization review — 2026-11-28",
       "Qwen3.8 Rig",
       "Unraid LLM Control Center",
       "Qwen-Q5 27B",
@@ -7197,6 +7487,7 @@
       "Agents & Tooling"
     ],
     "00 Index/Qwen3.8 Rig.md": [
+      "Strata V100 FlashNext optimization review — 2026-11-28",
       "Desktop Session Persistence",
       "Strata V100 setup and benchmarks — 2026-10-13",
       "Models & Serving",
@@ -7377,6 +7668,10 @@
     "01 Projects/Ironmind/Ironmind Hub.md": [
       "Ironmind - Current State"
     ],
+    "01 Projects/Lilac Search/Lilac Search.md": [
+      "Agents & Tooling",
+      "Vault Map"
+    ],
     "01 Projects/Local Language Engine/00 - Project Overview.md": [
       "02 - Build, Device, and Product Record",
       "01 - Architecture and Implementation Plan",
@@ -7394,6 +7689,7 @@
       "Rig & Hardware"
     ],
     "01 Projects/Penthouse/00 - Knowledge Hub.md": [
+      "29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12",
       "01 - Rebuild Timeline",
       "02 - Architecture in Plain English",
       "03 - Stability Rules (Anti-Tech-Debt)",
@@ -7417,6 +7713,7 @@
       "25 - Storage Hygiene and v4.5 Candidate",
       "26 - Docs Cleanup 2026-10",
       "27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1",
+      "28 - 5.0.0-alpha.1 Live and Phases 3 to 6",
       "00 - Index",
       "21 - v4.2 Privacy Terms and Operator Trust",
       "22 - v4.3 Collaboration Wave",
@@ -7447,6 +7744,10 @@
     "01 Projects/Penthouse/19 - v4 Clean-Room Rebuild.md": [
       "20 - V5 Redesign"
     ],
+    "01 Projects/Penthouse/20 - V5 Redesign.md": [
+      "27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1",
+      "28 - 5.0.0-alpha.1 Live and Phases 3 to 6"
+    ],
     "01 Projects/Penthouse/22 - v4.3 Collaboration Wave.md": [
       "23 - Trust and Safety Blocks"
     ],
@@ -7456,6 +7757,11 @@
     ],
     "01 Projects/Penthouse/27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1.md": [
       "Self-Hosting/13 - Deploy 2026-10-29 and the Node Image Scare"
+    ],
+    "01 Projects/Penthouse/29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12.md": [
+      "28 - 5.0.0-alpha.1 Live and Phases 3 to 6",
+      "00 - Knowledge Hub",
+      "99 - Current Handoff"
     ],
     "01 Projects/Penthouse/PWA-00 - Knowledge Hub.md": [
       "15 - PWA Rebuild",
@@ -7570,6 +7876,7 @@
     "01 Projects/Strata/Strata Bench.md": [
       "Strata RTX 3060 Optimization Showcase",
       "Strata V100 Optimization Showcase",
+      "Strata V100 FlashNext optimization review — 2026-11-28",
       "Strata V100 update — 2026-10-25",
       "Strata V100 tuning — 2026-10-18",
       "2026-10-12 Matched Qwen 27B vs Flash DeepSWE2",
@@ -7822,6 +8129,7 @@
       "07 - Testing and Verification"
     ],
     "01 Projects/Veyra Companion/00 - Project Overview.md": [
+      "01 Projects/Veyra Companion/Building Veyra/00 - Building Veyra",
       "08 - Current Progress and Acceptance",
       "07 - Voice and Companion Model Benchmarks",
       "04 - Models, Research, and Privacy",
@@ -7844,6 +8152,57 @@
       "07 - Voice and Companion Model Benchmarks",
       "04 - Models, Research, and Privacy",
       "05 - Build and Verification Record"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/00 - Building Veyra.md": [
+      "01 - Where She Started",
+      "02 - Her Brain and Memory",
+      "03 - Her Voice and Hearing",
+      "04 - Her Eyes and the Coach",
+      "05 - Her Body",
+      "06 - Her Look",
+      "00 - Project Overview"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/01 - Where She Started.md": [
+      "00 - Building Veyra",
+      "02 - Her Brain and Memory",
+      "03 - Her Voice and Hearing",
+      "04 - Her Eyes and the Coach",
+      "05 - Her Body",
+      "06 - Her Look"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/02 - Her Brain and Memory.md": [
+      "00 - Building Veyra",
+      "01 - Where She Started",
+      "03 - Her Voice and Hearing",
+      "04 - Her Eyes and the Coach"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/03 - Her Voice and Hearing.md": [
+      "00 - Building Veyra",
+      "02 - Her Brain and Memory",
+      "04 - Her Eyes and the Coach",
+      "05 - Her Body"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/04 - Her Eyes and the Coach.md": [
+      "00 - Building Veyra",
+      "03 - Her Voice and Hearing",
+      "05 - Her Body",
+      "02 - Her Brain and Memory"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/05 - Her Body.md": [
+      "00 - Building Veyra",
+      "04 - Her Eyes and the Coach",
+      "06 - Her Look",
+      "01 - Where She Started",
+      "03 - Her Voice and Hearing"
+    ],
+    "01 Projects/Veyra Companion/Building Veyra/06 - Her Look.md": [
+      "00 - Building Veyra",
+      "05 - Her Body",
+      "01 - Where She Started",
+      "03 - Her Voice and Hearing",
+      "04 - Her Eyes and the Coach",
+      "02 - Her Brain and Memory",
+      "06 - Her Look"
     ],
     "02 Homelab/Homelab Index.md": [
       "01 - Services Dashboard",
