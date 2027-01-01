@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:31:23Z",
+  "generated_at": "2027-01-01T16:30:55Z",
   "tree": [
     {
       "path": "Index.md",
@@ -355,6 +355,10 @@
     },
     {
       "path": "01 Projects/Penthouse/29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12.md",
+      "type": "file"
+    },
+    {
+      "path": "01 Projects/Penthouse/30 - The December Upgrade, a Welcome, and the Tower.md",
       "type": "file"
     },
     {
@@ -2651,7 +2655,7 @@
         "website-rebuild"
       ],
       "created": "2026-03-05",
-      "updated": "2026-11-09",
+      "updated": "2027-01-01",
       "publish": true,
       "project": "Penthouse",
       "featured": 1,
@@ -3074,6 +3078,22 @@
       "project": "Penthouse",
       "summary": "5.0.0-alpha.2 (phases 7 to 10, plus a security hotfix) went live on 5 November and 5.0.0-alpha.3 (phases 11 and 12, groups of your own) on 9 November, served from the failover mini; two web follow-ups are merged but their deploy waits on a changed SSH host key; the road to 5.0.0 is a restore test, a quiet week and a version bump.",
       "title": "5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12"
+    },
+    "01 Projects/Penthouse/30 - The December Upgrade, a Welcome, and the Tower.md": {
+      "tags": [
+        "penthouse",
+        "upgrade",
+        "testing",
+        "design",
+        "handoff"
+      ],
+      "created": "2027-01-01",
+      "updated": "2027-01-01",
+      "publish": true,
+      "visibility": "private",
+      "project": "Penthouse",
+      "summary": "Late December 2026: every dependency brought up to date, a proper welcome for new members, Offline and Do not disturb that last, a robot tester that roams the app, and an approved design for the tower. Three pull requests are open and nothing here is live yet.",
+      "title": "The December Upgrade, a Welcome, and the Tower"
     },
     "01 Projects/Penthouse/PWA-00 - Knowledge Hub.md": {
       "tags": [
@@ -7689,7 +7709,7 @@
       "Rig & Hardware"
     ],
     "01 Projects/Penthouse/00 - Knowledge Hub.md": [
-      "29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12",
+      "30 - The December Upgrade, a Welcome, and the Tower",
       "01 - Rebuild Timeline",
       "02 - Architecture in Plain English",
       "03 - Stability Rules (Anti-Tech-Debt)",
@@ -7714,6 +7734,7 @@
       "26 - Docs Cleanup 2026-10",
       "27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1",
       "28 - 5.0.0-alpha.1 Live and Phases 3 to 6",
+      "29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12",
       "00 - Index",
       "21 - v4.2 Privacy Terms and Operator Trust",
       "22 - v4.3 Collaboration Wave",
@@ -7760,6 +7781,11 @@
     ],
     "01 Projects/Penthouse/29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12.md": [
       "28 - 5.0.0-alpha.1 Live and Phases 3 to 6",
+      "00 - Knowledge Hub",
+      "99 - Current Handoff"
+    ],
+    "01 Projects/Penthouse/30 - The December Upgrade, a Welcome, and the Tower.md": [
+      "29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12",
       "00 - Knowledge Hub",
       "99 - Current Handoff"
     ],
