@@ -5,7 +5,7 @@ updated: 2027-01-01
 publish: true
 visibility: private
 project: Penthouse
-summary: "Late December 2026: every dependency brought up to date, a proper welcome for new members, Offline and Do not disturb that last, a robot tester that roams the app, and an approved design for the tower. Three pull requests are open and nothing here is live yet."
+summary: "Late December 2026: every dependency brought up to date, a proper welcome for new members, Offline and Do not disturb that last, a robot tester that roams the app, and an approved design for the tower. All merged on 1 January 2027, and nothing here is live yet."
 ---
 
 # The December Upgrade, a Welcome, and the Tower
@@ -14,13 +14,13 @@ summary: "Late December 2026: every dependency brought up to date, a proper welc
 
 After a break, work on The Penthouse picked up again on a Mac away from home. The app was in better shape than feared. The weak spot was what a new person sees in their first minute.
 
-Three pull requests came out of it, plus one design. **None of it is merged or live as of 1 January 2027.**
+Three pull requests came out of it, plus one design. **All three were merged on 1 January 2027. None of it is live yet.**
 
-| Pull request | What it does | State on 2027-01-01 |
+| Pull request | What it does | Merged as |
 |---|---|---|
-| #117 | Updates the dependencies and makes the app properly installable | CI green, waiting for Aim to merge |
-| #118 | A welcome for new members | CI green, merges after #117 |
-| #119 | Offline and Do not disturb last until you change them | CI green on 31 December's code; running again after a docs-only push |
+| #117 | Updates the dependencies and makes the app properly installable | 6f4f8d97 |
+| #118 | A welcome for new members | 938b476d |
+| #119 | Offline and Do not disturb last until you change them | 1d5beee9 |
 
 ## The upgrade (#117)
 
@@ -77,8 +77,8 @@ The spec is `docs/superpowers/specs/2026-12-31-tower-design.md` on the local bra
 
 ## Housekeeping on 1 January
 
-- Aim merged #120, a README update from a branch named `117`, while meaning to merge #117. It's harmless and stays.
-- Local branches went from 39 to 5, and 29 old worktrees were removed. Everything deleted was already in `main`, except two review snapshots.
+- Aim merged #120, a README update from a branch named `117`, while meaning to merge #117. It's harmless and stays. Claude then merged #117, #118 and #119 at Aim's request.
+- Local branches went from 39 to 2 (`main` and `next-tower`), and 29 old worktrees were removed. Everything deleted was already in `main`, except two review snapshots.
 - Those snapshots and the old phase notes are in `.superpowers/archive-2027-01-01/` in the project folder, which git ignores.
 - Firefox crashed on launch three times on the CI runner, then recovered. The cause is unknown.
 
