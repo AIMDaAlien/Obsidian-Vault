@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:30:55Z",
+  "generated_at": "2027-01-01T16:45:40Z",
   "tree": [
     {
       "path": "Index.md",
@@ -3092,7 +3092,7 @@
       "publish": true,
       "visibility": "private",
       "project": "Penthouse",
-      "summary": "Late December 2026: every dependency brought up to date, a proper welcome for new members, Offline and Do not disturb that last, a robot tester that roams the app, and an approved design for the tower. Three pull requests are open and nothing here is live yet.",
+      "summary": "Late December 2026: every dependency brought up to date, a proper welcome for new members, Offline and Do not disturb that last, a robot tester that roams the app, and an approved design for the tower. All merged on 1 January 2027, and nothing here is live yet.",
       "title": "The December Upgrade, a Welcome, and the Tower"
     },
     "01 Projects/Penthouse/PWA-00 - Knowledge Hub.md": {
