@@ -1,7 +1,7 @@
 ---
 tags: [penthouse, rebuild, knowledge-base, obsidian, decision-record, website-rebuild]
 created: 2026-03-05
-updated: 2026-11-09
+updated: 2027-01-01
 publish: true
 project: Penthouse
 featured: 1
@@ -17,7 +17,7 @@ The Penthouse is a private chat app for a small circle of people: friends, a clu
 
 These notes are the project's memory. They explain what was built, in what order, why each decision was made, and what went wrong along the way. They are written so that someone who is not a programmer can follow the story, with the technical detail kept underneath for anyone who wants it.
 
-Where things stand today (November 2026): 5.0.0-alpha.3 is live. All the features of the 5.0 overhaul are in, from the themed worlds and sign-in doors to the chat screen, the admin panel, reports and groups with their own admins, rules and emotes. What's left before 5.0.0 is polish, a real test of restoring the database from a backup, and a quiet week. See [[29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12]] for the latest.
+Where things stand today (January 2027): 5.0.0-alpha.3 is live. Since then the chat screen has been reworked, every dependency has been updated, and new members get a proper welcome, but none of that is live yet. Next is a deploy, then the tower: a building on the Messages screen whose windows light up when friends are home. See [[30 - The December Upgrade, a Welcome, and the Tower]] for the latest.
 
 This vault is the "what we built and why" map for people joining the project later.
 
@@ -54,6 +54,7 @@ This vault is the "what we built and why" map for people joining the project lat
 27. [[27 - v4.5.0-alpha.1 Deployed and 5.0 Phase 1]] - 4.5.0-alpha.1 live and tagged, release/5.0 holds phase 1 + release ticket, search-visibility decision (2026-10-29)
 28. [[28 - 5.0.0-alpha.1 Live and Phases 3 to 6]] - 5.0's first slice deployed, phases 3 to 5 as stacked PRs, phase 6 (chat) in progress, host outage and branch pruning (2026-10-31)
 29. [[29 - 5.0.0-alpha.2 and alpha.3 Live, Phases 7 to 12]] - alpha.2 and alpha.3 live, security hotfix, phases 7 to 12 (people, settings, admin, reports, groups of your own), review split, road to 5.0.0 (2026-11-09)
+30. [[30 - The December Upgrade, a Welcome, and the Tower]] - dependency upgrade, new-member welcome, Offline that lasts, Bombadil testing, tower design approved (2027-01-01)
 
 ### Archives (private, not published)
 
